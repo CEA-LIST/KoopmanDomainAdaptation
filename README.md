@@ -29,7 +29,7 @@ The paper revisits optimal transport-driven domain adaptation through the lens o
   <img src="assets/original_distributions.png" alt="Source and target distributions" width="40%">
   <img src="assets/f_evolution.gif" alt="Learned eigenfunctions over training" width="40%">
 </p>
-<p align="center"><em>Left — source and target distributions.            Right — the learned DoDyn coordinates (eigenfunctions $\hat f$).</em></p>
+<p align="center"><em>Left — source and target distributions.            Right — the learned DoDyn coordinates (eigenfunctions <code>f</code>).</em></p>
 
 ## Repository Structure
 
