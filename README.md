@@ -51,7 +51,6 @@ The paper revisits optimal transport-driven domain adaptation through the lens o
 │   ├── GMMOT/              
 │   └── SOT/                
 ├── data/                   # input features
-├── logs/                   # run outputs
 ├── ablation/               # ablation script + results (plots/, dicts/)
 └── assets/                 # f_evolution.gif, poster
 ```
