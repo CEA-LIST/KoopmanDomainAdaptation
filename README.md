@@ -4,7 +4,7 @@
 
 Official implementation of **DoDyn** (*Domain Dynamics*) for unsupervised domain adaptation.
 
-> **NeurIPS 2026 Workshop** — *Geometric Distributional Deep Learning: Bridging Optimal Transport, Learning and Structured Data*. [Paper](https://arxiv.org/abs/2611.40883).
+> **NeurIPS 2026 Workshop** — *Geometric Distributional Deep Learning: Bridging Optimal Transport, Learning and Structured Data*.[[Paper](https://arxiv.org/abs/2611.40883)].
 
 ---
 
