@@ -23,7 +23,7 @@ Official implementation of **DoDyn** (*Domain Dynamics*) for unsupervised domain
 
 ## Overview
 
-The paper revisits optimal transport-driven domain adaptation through the lens of transfer operator theory. Each domain is modeled as a Gaussian mixture, and the two mixtures are coupled by **Gaussian-Mixture Optimal Transport (GMM-OT)**. A **Koopman operator** is defined on the coupled mixtures, and its slowest eigenmodes give the "domain-invariant" coordinates. These are classifier-regularized Koopman eigenfunctions learned jointly with a classifier, and because they are defined on the whole feature space, they extend directly to out-of-sample points without re-solving the transport problem again.
+The paper revisits optimal transport-driven domain adaptation through the lens of transfer operator theory. Each domain is modeled as a Gaussian mixture, and the two mixtures are coupled by **Gaussian-Mixture Optimal Transport (GMM-OT)**. A **Koopman operator** is then defined on the coupled mixtures, and its slowest eigenmodes give the "domain-invariant" coordinates. These are classifier-regularized Koopman eigenfunctions learned jointly with a classifier, and because they are defined on the whole feature space, they extend directly to out-of-sample points without re-solving the transport problem again.
 
 <p align="center">
   <img src="assets/original_distributions.png" alt="Source and target distributions" width="40%">
@@ -100,11 +100,11 @@ python main.py --benchmark MSD --algo dodyn \
 
 ## Toy Example
 
-`ToyExample.ipynb` is a self-contained 2D walkthrough for building intuition — it runs the full method and animates how the invariant coordinates and the learned λ evolve during training.
+`ToyExample.ipynb` is a self-contained 2D walkthrough for building intuition: it runs the full method and animates how the invariant coordinates and the learned λ evolve during training.
 
 ## Baselines
 
-The baselines — **DANN**, **DeepJDOT**, **GMMOTDA**, and **Stochastic OT (SOT)** — are re-implementations adapted to this setup for a like-for-like comparison.
+Some of the baselines ( **DANN**, **DeepJDOT**, **GMMOTDA**, and **Stochastic OT (SOT)**) are re-implementations adapted to this setup for a like-for-like comparison.
 
 ## Citation
 
