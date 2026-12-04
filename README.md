@@ -26,7 +26,7 @@ Official implementation of **DoDyn** (*Domain Dynamics*) for unsupervised domain
 The paper revisits optimal transport-driven domain adaptation through the lens of transfer operator theory. Each domain is modeled as a Gaussian mixture, and the two mixtures are coupled by **Gaussian-Mixture Optimal Transport (GMM-OT)**. A **Koopman operator** is defined on the coupled mixtures, and its slowest eigenmodes give the "domain-invariant" coordinates. These are classifier-regularized Koopman eigenfunctions learned jointly with a classifier, and because they are defined on the whole feature space, they extend directly to out-of-sample points without re-solving the transport problem again.
 
 <p align="center">
-  <img src="assets/original_distributions.png" alt="Source and target distributions" width="40%">
+  <img src="assets/original_distributions.pdf" alt="Source and target distributions" width="40%">
   <img src="assets/f_evolution.gif" alt="Learned eigenfunctions over training" width="40%">
 </p>
 <p align="center"><em>Left — source and target distributions. Right — the learned DoDyn coordinates (eigenfunctions <code>f</code>).</em></p>
