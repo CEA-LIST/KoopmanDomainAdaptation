@@ -1,7 +1,6 @@
 # DoDyn — Learning Transferable Representations Across Distributional Shifts via Koopman Operator and Optimal Transport
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.40883-b31b1b.svg)](https://arxiv.org/abs/2611.40883)
-[![PyTorch](https://img.shields.io/badge/PyTorch-ee4c2c.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
 
 Official implementation of **DoDyn** (*Domain Dynamics*) for unsupervised domain adaptation.
 
@@ -29,7 +28,7 @@ The paper revisits optimal transport-driven domain adaptation through the lens o
 <p align="center">
   <img src="assets/f_evolution.gif" alt="Evolution of the DoDyn invariant coordinates" width="600">
 </p>
-<p align="center"><em>The learned invariant coordinates (eigenfunctions <code>f</code>) aligning source and target over training.</em></p>
+<p align="center"><em>The learned DoDyn's coordinates (eigenfunctions <code>f</code>).</em></p>
 
 ## Repository Structure
 
