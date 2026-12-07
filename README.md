@@ -1,7 +1,8 @@
 # Learning Transferable Representations Across Distributional Shifts via Koopman Operator and Optimal Transport
 
-[![arXiv](https://img.shields.io/badge/arXiv-2611.40883-b31b1b.svg)](https://arxiv.org/abs/2611.40883)
 [![NeurIPS 2026](https://img.shields.io/badge/NeurIPS-2026-6f42c1.svg?logo=data:image/png;base64,PASTE_BASE64)](https://neurips.cc/virtual/2026/loc/paris/159359)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.40883-b31b1b.svg)](https://arxiv.org/abs/2611.40883)
+
 
 <p align="center">
   <b>Abdel Djalil Sad Saoud</b>, <b>Fred Maurice Ngolè Mboula</b>, <b>Cédric Gouy-Pailler</b><br>
@@ -29,7 +30,7 @@ Official implementation of **[*Domain Dynamics* (DoDyn)](https://arxiv.org/pdf/2
 
 ## Overview
 
-The paper revisits optimal transport-driven domain adaptation through the lens of transfer operator theory. Each domain is modeled as a Gaussian mixture, and the two mixtures are coupled by **Gaussian-Mixture Optimal Transport (GMM-OT)**. A **Koopman operator** is then defined on the coupled mixtures, and its slowest eigenmodes give the "domain-invariant" coordinates. These are classifier-regularized Koopman eigenfunctions learned jointly with a classifier, and because they are defined on the whole feature space, they extend directly to out-of-sample points without re-solving the transport problem again.
+The paper revisits optimal transport-driven domain adaptation through the lens of transfer operator theory. Each domain is modeled as a Gaussian mixture, and the two mixtures are coupled by **Gaussian-Mixture Optimal Transport (GMM-OT)**. A **Koopman operator** is then defined on the coupled mixtures, and its slow eigenmodes give the "domain-invariant" coordinates. These are classifier-regularized Koopman eigenfunctions learned jointly with a classifier, and because they are defined on the whole feature space, they extend directly to out-of-sample points without re-solving the transport problem again.
 
 <p align="center">
   <img src="assets/original_distributions.png" alt="Source and target distributions" width="40%">
