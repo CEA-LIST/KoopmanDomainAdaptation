@@ -1,4 +1,4 @@
-# DoDyn — Learning Transferable Representations Across Distributional Shifts via Koopman Operator and Optimal Transport
+# Learning Transferable Representations Across Distributional Shifts via Koopman Operator and Optimal Transport
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.40883-b31b1b.svg)](https://arxiv.org/abs/2611.40883)
 
