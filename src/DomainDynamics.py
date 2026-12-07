@@ -73,7 +73,7 @@ class DoDynIso:
         return torch.ones(self.k, device=self.device, dtype=self.dtype)
     
     def _operator_loss(self, MSS, MST, MTS, MTT):
-        #operator fixed-point residual (Eq. 14)
+        #operator (Eq. 14) fixed-point residual 
         lamda = self._lambda_() if self.train_lambda else 1.0
         rec_s = MSS@(self.pi @ self.theta_T) + MST@(self.pi.T @ self.theta_S)
         rec_t = MTS@(self.pi @ self.theta_T) + MTT @(self.pi.T @ self.theta_S)
