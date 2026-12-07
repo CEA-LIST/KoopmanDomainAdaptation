@@ -2,9 +2,10 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.40883-b31b1b.svg)](https://arxiv.org/abs/2611.40883)
 
-**Abdel Djalil Sad Saoud**, **Fred Maurice Ngolè Mboula**, **Cédric Gouy-Pailler**  
-Université Paris Saclay, CEA-LIST, F-91120, Palaiseau, France  
-`{Abdel-Djalil.SADSAOUD, fred.ngole-mboula, cedric.gouy-pailler}@cea.fr`
+<p align="center">
+  <b>Abdel Djalil Sad Saoud</b>, <b>Fred Maurice Ngolè Mboula</b>, <b>Cédric Gouy-Pailler</b><br>
+  Université Paris Saclay, CEA-LIST, F-91120, Palaiseau, France<br>
+</p>
 
 Official implementation of *Domain Dynamics* **(DoDyn)** for unsupervised domain adaptation.
 
