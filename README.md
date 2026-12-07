@@ -7,9 +7,9 @@
   Université Paris Saclay, CEA-LIST, F-91120, Palaiseau, France<br>
 </p>
 
-Official implementation of *Domain Dynamics* **(DoDyn)** for unsupervised domain adaptation.
+Official implementation of *Domain Dynamics* **([DoDyn](https://arxiv.org/abs/2611.40883))** for unsupervised domain adaptation.
 
-> **NeurIPS 2026** — *Workshop on Geometric Distributional Deep Learning: Bridging Optimal Transport, Learning and Structured Data*. [[Paper](https://arxiv.org/abs/2611.40883)].
+> **NeurIPS 2026** — *Workshop on Geometric Distributional Deep Learning: Bridging Optimal Transport, Learning and Structured Data*.
 
 ---
 
