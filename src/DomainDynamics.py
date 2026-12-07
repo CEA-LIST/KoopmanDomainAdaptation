@@ -445,7 +445,7 @@ class DoDynGMM:
             MTT[j] = torch.exp(lp_t - den).mean(0)
         return MSS, MST, MTS, MTT
 
-    def _reconstruct_f_log(self, x=None):
+    def _reconstruct_f(self, x=None):
         X = torch.cat([self.Xs, self.Xt], 0) if x is None else (
             torch.from_numpy(x) if isinstance(x, nx.ndarray) else x).to(self.device, self.dtype)
         if X.dim() == 1:
@@ -472,7 +472,7 @@ class DoDynGMM:
             MSS, MST, MTS, MTT = self._overlap_matx_log()
         for it in range(n_iters):
             self.opt_theta.zero_grad(); self.opt_clf.zero_grad()
-            f = self._reconstruct_f_log()
+            f = self._reconstruct_f()
             logits = self.clf(f[:self.ns].to(self.device))           
             task_loss = self._weighted_task_loss(logits)
             op_loss = self._operator_loss(MSS, MST, MTS, MTT)
@@ -492,9 +492,9 @@ class DoDynGMM:
 
     def target_pred(self, x_os=None, y_os=None):
         if x_os is not None and y_os is not None:
-            fxt, yt = self._reconstruct_f_log(x_os), y_os
+            fxt, yt = self._reconstruct_f(x_os), y_os
         else:
-            fxt, yt = self._reconstruct_f_log()[self.ns:], self.Yt
+            fxt, yt = self._reconstruct_f()[self.ns:], self.Yt
         self.clf.eval()
         with torch.no_grad():
             logits_t = self.clf(fxt.to(self.device))                 

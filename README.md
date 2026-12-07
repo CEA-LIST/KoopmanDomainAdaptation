@@ -2,7 +2,11 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.40883-b31b1b.svg)](https://arxiv.org/abs/2611.40883)
 
-Official implementation of **DoDyn** (*Domain Dynamics*) for unsupervised domain adaptation.
+**Abdel Djalil Sad Saoud**, **Fred Maurice Ngolè Mboula**, **Cédric Gouy-Pailler**  
+Université Paris Saclay, CEA-LIST, F-91120, Palaiseau, France  
+`{Abdel-Djalil.SADSAOUD, fred.ngole-mboula, cedric.gouy-pailler}@cea.fr`
+
+Official implementation of *Domain Dynamics* **(DoDyn)** for unsupervised domain adaptation.
 
 > **NeurIPS 2026** — *Workshop on Geometric Distributional Deep Learning: Bridging Optimal Transport, Learning and Structured Data*. [[Paper](https://arxiv.org/abs/2611.40883)].
 
@@ -35,24 +39,24 @@ The paper revisits optimal transport-driven domain adaptation through the lens o
 
 ```
 .
-├── main.py                 # single entry point for all benchmarks
+├── main.py                 # main to run experiments on some datasets
 ├── ToyExample.ipynb        # 2D demonstration of the method
 ├── requirements.txt
 ├── src/                    # DoDyn core
-│   ├── DataLoader.py       # per-benchmark loaders
-│   ├── DomainDynamics.py   # DoDynIso, DoDynGMM
-│   ├── models.py           # classifier backbone
-│   ├── ot_solvers.py       # entropic OT solvers (POT + log-domain Sinkhorn)
-│   └── utils.py            # seeding, sampling, logging
+│   ├── DataLoader.py       # dataset loaders
+│   ├── DomainDynamics.py   # main method: DoDynIso, DoDynGMM
+│   ├── models.py           # classifiers
+│   ├── ot_solvers.py       # entropic/GMM OT solvers 
+│   └── utils.py            # seeding, sampling, logging...
 ├── NeuralSPOT/             # proposed NeuralSPOT baseline implementation
 ├── Baselines/              # adapted baseline re-implementations
 │   ├── DANN/
 │   ├── DeepJDOT/
 │   ├── GMMOT/              
 │   └── SOT/                
-├── data/                   # input features
-├── ablation/               # ablation script + results (plots/, dicts/)
-└── assets/                 # f_evolution.gif, poster
+├── data/                   # input data
+├── ablation/               # ablation script
+└── assets/                 # figures, related documents
 ```
 
 ## Requirements

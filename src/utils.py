@@ -2,7 +2,6 @@ import torch
 import numpy as nx
 import matplotlib.pyplot as pl
 import os
-import torch
 from tabulate import tabulate
 from datetime import datetime
 
