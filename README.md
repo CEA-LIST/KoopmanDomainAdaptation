@@ -105,7 +105,7 @@ python main.py --benchmark MSD --algo dodyn \
 
 ## Toy Example
 
-`ToyExample.ipynb` is a self-contained 2D walkthrough for building intuition: it runs the full method and animates how the invariant coordinates and the learned λ evolve during training.
+`ToyExample.ipynb` is a self-contained 2D walkthrough for building intuition: it runs the full method and visualize how the invariant coordinates and the learned λ evolve during training.
 
 ## Baselines
 
