@@ -221,150 +221,9 @@ class DoDynIso:
         return target_accuracy
 
 
-class DoDynGMM_:
-    def __init__(self, mS, mT, vS, vT, wS, wT, yS, Yt_raw=None, pi=None,
-                 eps=1e-2,
-                 k=2, eta=1.0, mcs=100, lr_theta=1e-3, device=None,
-                 train_lambda=True, clf_lr=1e-4, clf_l2=0.0, clf_momentum=0.9,
-                 clf_optimizer='sgd', clf_max_norm=None):
-        self.device = device or ('cuda:0' if torch.cuda.is_available() else 'cpu')
-        self.dtype = torch.float32
-        t = lambda x: None if x is None else (
-            torch.from_numpy(x) if isinstance(x, nx.ndarray) else x
-        ).to(self.device, self.dtype)
-
-        self.Xs, self.Xt = t(mS), t(mT)
-        self.vS, self.vT = t(vS), t(vT)
-        self.ws, self.wt = t(wS), t(wT)
-        self.yS_soft = t(yS)
-        self.Ys = self.yS_soft.argmax(dim=1).long()
-        self.Yt = Yt_raw
-        self.ns, self.d = self.Xs.shape
-        self.nt = self.Xt.shape[0]
-        self.k, self.eta, self.mcs = k, eta, mcs
-        self.train_lambda = train_lambda
-        if pi is None:
-            solver = OptimalTransportSolver(eps=eps, device=self.device)
-            pi = solver.fit(mS=mS, vS=vS, wS=wS, mT=mT, vT=vT, wT=wT, gmm=True)
-        self.pi = t(pi)
-        self.theta_S = torch.nn.Parameter(torch.randn(self.ns, self.k, device=self.device))
-        self.theta_T = torch.nn.Parameter(torch.randn(self.nt, self.k, device=self.device))
-        self.u = torch.nn.Parameter(torch.ones(self.k, device=self.device, dtype=self.dtype)) if self.train_lambda else None
-        n_classes = int(self.yS_soft.shape[1])
-        self.clf = WeightedShallowNeuralNet(n_features=self.k, n_classes=n_classes,
-        learning_rate=clf_lr,      l2_penalty=clf_l2,        momentum=clf_momentum,
-        optimizer_name=clf_optimizer,        max_norm=clf_max_norm).to(self.device)
-        koop_coords = [self.theta_S, self.theta_T]
-        if self.train_lambda:
-            koop_coords.append(self.u)
-
-        self.opt_clf = self.clf.configure_optimizers()
-        self.opt_theta = torch.optim.Adam(koop_coords, lr=lr_theta)
-
-    @staticmethod
-    def _log_gauss_diag(x, m, v, eps=1e-12):
-        vv = v.clamp_min(eps)
-        log_norm = -0.5 * torch.log(2.0 * torch.pi * vv).sum(dim=1)
-        diff2 = (x.unsqueeze(1) - m.unsqueeze(0)) ** 2
-        return -0.5 * (diff2 / vv.unsqueeze(0)).sum(dim=2) + log_norm.unsqueeze(0)
-
-    def _lambda_(self):
-            if self.train_lambda:
-                return 1.0 - 0.2 * torch.sigmoid(self.u)
-            return torch.ones(self.k, device=self.device, dtype=self.dtype)
-
-    def _operator_loss(self, MSS, MST, MTS, MTT):
-        lamda = self._lambda_() if self.train_lambda else 1.0
-        rec_s = MSS @ (self.pi @ self.theta_T) + MST @ (self.pi.T @ self.theta_S)
-        rec_t = MTS @ (self.pi @ self.theta_T) + MTT @ (self.pi.T @ self.theta_S)
-        return ((lamda*self.theta_S - rec_s) ** 2).sum() + ((lamda*self.theta_T - rec_t) ** 2).sum()
-
-    def _overlap_matx(self):
-        lw_s, lw_t = torch.log(self.ws + 1e-12), torch.log(self.wt + 1e-12)
-        MSS = torch.zeros(self.ns, self.ns, device=self.device, dtype=self.dtype)
-        MST = torch.zeros(self.ns, self.nt, device=self.device, dtype=self.dtype)
-        MTS = torch.zeros(self.nt, self.ns, device=self.device, dtype=self.dtype)
-        MTT = torch.zeros(self.nt, self.nt, device=self.device, dtype=self.dtype)
-        for i in range(self.ns):
-            s = torch.sqrt(self.vS[i].clamp_min(1e-12))
-            xi = self.Xs[i] + s * torch.randn(self.mcs, self.d, device=self.device, dtype=self.dtype)
-            lp_s = self._log_gauss_diag(xi, self.Xs, self.vS)
-            lp_t = self._log_gauss_diag(xi, self.Xt, self.vT)
-            den = torch.logsumexp(torch.cat([torch.logsumexp(lp_s + lw_s, 1, True),
-                                             torch.logsumexp(lp_t + lw_t, 1, True)], 1), 1, True)
-            MSS[i] = torch.exp(lp_s - den).mean(0)
-            MST[i] = torch.exp(lp_t - den).mean(0)
-        for j in range(self.nt):
-            s = torch.sqrt(self.vT[j].clamp_min(1e-12))
-            yj = self.Xt[j] + s * torch.randn(self.mcs, self.d, device=self.device, dtype=self.dtype)
-            lp_s = self._log_gauss_diag(yj, self.Xs, self.vS)
-            lp_t = self._log_gauss_diag(yj, self.Xt, self.vT)
-            den = torch.logsumexp(torch.cat([torch.logsumexp(lp_s + lw_s, 1, True),
-                                             torch.logsumexp(lp_t + lw_t, 1, True)], 1), 1, True)
-            MTS[j] = torch.exp(lp_s - den).mean(0)
-            MTT[j] = torch.exp(lp_t - den).mean(0)
-        return MSS, MST, MTS, MTT
-
-    def _reconstruct_f_log(self, x=None):
-        X = torch.cat([self.Xs, self.Xt], 0) if x is None else (
-            torch.from_numpy(x) if isinstance(x, nx.ndarray) else x).to(self.device, self.dtype)
-        if X.dim() == 1:
-            X = X.unsqueeze(0)
-        lamda = self._lambda_()
-        lw_s, lw_t = torch.log(self.ws + 1e-12), torch.log(self.wt + 1e-12)
-        lp_s = self._log_gauss_diag(X, self.Xs, self.vS)
-        lp_t = self._log_gauss_diag(X, self.Xt, self.vT)
-        den = torch.logsumexp(torch.cat([torch.logsumexp(lp_s + lw_s, 1, True),
-                                         torch.logsumexp(lp_t + lw_t, 1, True)], 1), 1, True)
-        gS = torch.exp(lp_s - den)
-        gT = torch.exp(lp_t - den)
-        return (gS @ (self.pi @ self.theta_T) + gT @ (self.pi.T @ self.theta_S)) / lamda
-
-    def _weighted_task_loss(self, logits):
-        Lvec = self.clf.loss_fn(input=logits, target=self.Ys)
-        w = self.ws / (self.ws.sum() + 1e-9)
-        return (Lvec * w).sum()
-
-    def fit(self, n_iters=20000, print_every=500):
-        self.log = {'Operator loss': [], 'Clf loss':[], 'Acc':[], 'Lambda': [], 'u': []}
-        self.clf.train()
-        with torch.no_grad():
-            MSS, MST, MTS, MTT = self._overlap_matx()
-        for it in range(n_iters):
-            self.opt_theta.zero_grad(); self.opt_clf.zero_grad()
-            f = self._reconstruct_f_log()
-            logits = self.clf(f[:self.ns].to(self.device))
-            task_loss = self._weighted_task_loss(logits)
-            op_loss = self._operator_loss(MSS, MST, MTS, MTT)
-            (op_loss + self.eta * task_loss).backward()
-            self.opt_theta.step(); self.opt_clf.step()
-            lamdas = self._lambda_().detach().cpu().numpy().copy()
-            self.log['Lambda'].append(lamdas)
-            if self.train_lambda:
-                self.log['u'].append(self.u.detach().cpu().numpy().copy())
-            if it % print_every == 0 or it == n_iters - 1:
-                acc = (logits.argmax(1) == self.Ys).float().mean().item()
-                print(f"[Iter {it}] Operator={op_loss.item():.4e} "
-                      f"Task={task_loss.item():.4e} Acc={acc*100:.2f}")
-            self.log['Operator loss'].append(op_loss.item())
-            self.log['Clf loss'].append(task_loss.item())
-        return self
-
-    def target_pred(self, x_os=None, y_os=None):
-        if x_os is not None and y_os is not None:
-            fxt, yt = self._reconstruct_f_log(x_os), y_os
-        else:
-            fxt, yt = self._reconstruct_f_log()[self.ns:], self.Yt
-        self.clf.eval()
-        with torch.no_grad():
-            logits_t = self.clf(fxt.to(self.device))
-            acc = (logits_t.argmax(1) == yt.to(self.device)).float().mean().item()
-        print(f" Target accuracy = {acc*100:.2f}")
-        return acc
-
 class DoDynGMM:
     def __init__(self, mS, mT, vS, vT, wS, wT, yS, Yt_raw=None, pi=None,
-                 k=2, eta=1.0, mcs=100, lr_theta=1e-3, device=None,
+                 k=2, eps=1e-3, eta=1.0, mcs=100, lr_theta=1e-3, device=None,
                  train_lambda=True, clf_lr=1e-4, clf_l2=0.0, clf_momentum=0.9,
                  clf_optimizer='sgd', clf_max_norm=None):
         
@@ -382,10 +241,12 @@ class DoDynGMM:
         self.Yt = Yt_raw
         self.ns, self.d = self.Xs.shape
         self.nt = self.Xt.shape[0]
-        self.k, self.eta, self.mcs = k, eta, mcs
+        self.k, self.mcs = k, mcs
+        self.eta, self.eps = eta, eps
         self.train_lambda = train_lambda
         if pi is None:
-            raise ValueError("Pass the GMMOTDA OT plan (otda.ot_plan).")
+            solver = OptimalTransportSolver(eps=self.eps, device=self.device)
+            pi = solver.fit(mS=mS, vS=vS, wS=wS, mT=mT, vT=vT, wT=wT, gmm=True)
         self.pi = t(pi)                                 
         self.theta_S = torch.nn.Parameter(torch.randn(self.ns, self.k, device=self.device))
         self.theta_T = torch.nn.Parameter(torch.randn(self.nt, self.k, device=self.device))
