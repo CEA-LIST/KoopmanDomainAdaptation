@@ -1,13 +1,14 @@
 # Learning Transferable Representations Across Distributional Shifts via Koopman Operator and Optimal Transport
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.40883-b31b1b.svg)](https://arxiv.org/abs/2611.40883)
+[![NeurIPS 2026](https://img.shields.io/badge/NeurIPS-2026-6f42c1.svg?logo=data:image/png;base64,PASTE_BASE64)](https://neurips.cc/virtual/2026/loc/paris/159359)
 
 <p align="center">
   <b>Abdel Djalil Sad Saoud</b>, <b>Fred Maurice Ngolè Mboula</b>, <b>Cédric Gouy-Pailler</b><br>
   Université Paris Saclay, CEA-LIST, F-91120, Palaiseau, France<br>
 </p>
 
-Official implementation of *Domain Dynamics* **([DoDyn](https://arxiv.org/pdf/2611.40883))** for unsupervised domain adaptation.
+Official implementation of **[*Domain Dynamics* (DoDyn)](https://arxiv.org/pdf/2611.40883)** for unsupervised domain adaptation.
 
 > **NeurIPS 2026** — *Workshop on Geometric Distributional Deep Learning: Bridging Optimal Transport, Learning and Structured Data*.
 
